@@ -340,6 +340,11 @@ jobs:
       - name: Cài thư viện
         working-directory: pc
         run: npm install --no-audit --no-fund
+      - name: Chèn khóa kích hoạt (exe)
+        env:
+          PUB: ${{ secrets.UNLOCK_PUBKEY }}
+          PUB_DEFAULT: "BBEKRpBYPPtPeG9028ZstI0jEN2uyJQLXt3OY2z8OAfzcpvq0N63CyuYIjtTgKPDDOtgO9Az3hpNJgHwRZ112uA"
+        run: node tools/unlockpc/inject-electron.js pc PhanTichCuocGoi "Phân tích Cuộc gọi"
       - name: Đóng gói PhanTichCuocGoi.exe
         working-directory: pc
         env:
